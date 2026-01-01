@@ -2,6 +2,7 @@ package store.controller;
 
 import store.domain.Item;
 import store.domain.Items;
+import store.domain.Money;
 import store.domain.VendingMachine;
 import store.service.VMService;
 import store.utils.InputConverter;
@@ -30,13 +31,11 @@ public class VMController {
         VendingMachine vm = vmService.createVM(money);
         outputView.printVMCoinStatus(vm.getCoins());
 
-        Items items = inputItems();
-        Map<String, Item> itemList = items.getItems();
-        for (String s : itemList.keySet()) {
-            System.out.println(s);
-            Item item = itemList.get(s);
-            System.out.println("item = " + item.getPrice() + " " + item.getAmount());
-        }
+        Items items = inputItems(); // 상품들
+
+        Money userMoney = inputUserMoney();
+
+        //
     }
 
     private <T> T execute(Supplier<T> inputSupplier) {
@@ -79,6 +78,14 @@ public class VMController {
                 items.put(itemName, item);
             }
             return new Items(items);
+        });
+    }
+
+    private Money inputUserMoney() {
+        return execute(() -> {
+            int userMoney = InputConverter.convertStrToInt(inputView.inputUserMoney());
+            InputValidator.validateUserMoney(userMoney);
+            return new Money(userMoney);
         });
     }
 }

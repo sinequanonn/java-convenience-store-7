@@ -24,4 +24,14 @@ public class InputValidator {
             throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT_RANGE.getMessage());
         }
     }
+
+    public static void validateUserMoney(int userMoney) {
+        if (userMoney <= 0) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_USER_MONEY_RANGE.getMessage());
+        }
+
+        if (userMoney % 10 != 0) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_USER_MONEY.getMessage());
+        }
+    }
 }
