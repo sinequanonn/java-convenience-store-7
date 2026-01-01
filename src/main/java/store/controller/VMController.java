@@ -1,11 +1,14 @@
 package store.controller;
 
+import store.domain.Coin;
+import store.domain.VendingMachine;
 import store.service.VMService;
 import store.utils.InputConverter;
 import store.utils.InputValidator;
 import store.view.InputView;
 import store.view.OutputView;
 
+import java.util.Map;
 import java.util.function.Supplier;
 
 public class VMController {
@@ -21,6 +24,13 @@ public class VMController {
 
     public void run() {
         int money = inputVMMoney();
+
+        VendingMachine vm = vmService.createVM(money);
+        Map<Coin, Integer> coins = vm.getCoins();
+        for (Coin coin : coins.keySet()) {
+
+            System.out.println(coin.getAmount() + "원 " + coins.getOrDefault(coin, 0));
+        }
     }
 
     private <T> T execute(Supplier<T> inputSupplier) {

@@ -1,6 +1,7 @@
 package store;
 
 import store.controller.VMController;
+import store.domain.RandomNumberGenerator;
 import store.service.VMService;
 import store.view.InputView;
 import store.view.OutputView;
@@ -34,7 +35,7 @@ public class VMConfig {
 
     public VMService vmService() {
         if (vmService == null) {
-            vmService = new VMService();
+            vmService = new VMService(new RandomNumberGenerator());
         }
         return vmService;
     }
