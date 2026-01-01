@@ -1,9 +1,6 @@
 package store.controller;
 
-import store.domain.Item;
-import store.domain.Items;
-import store.domain.Money;
-import store.domain.VendingMachine;
+import store.domain.*;
 import store.exception.ErrorMessage;
 import store.service.VMService;
 import store.utils.InputConverter;
@@ -40,6 +37,10 @@ public class VMController {
             String itemName = inputBuyingItem(items);
             vmService.buyItem(items, itemName, userMoney);
         }
+//        outputView.printUserMoneyStatus(userMoney.getMoney());
+        Map<Coin, Integer> returnCoins = vmService.calculateReturnCoin(vm, money, userMoney);
+
+        outputView.printReturnCoins(returnCoins);
     }
 
     private <T> T execute(Supplier<T> inputSupplier) {

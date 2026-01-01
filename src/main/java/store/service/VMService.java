@@ -3,6 +3,7 @@ package store.service;
 import store.domain.*;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class VMService {
@@ -49,5 +50,12 @@ public class VMService {
             }
         }
         return itemList.size() == soldCount;
+    }
+
+    public Map<Coin, Integer> calculateReturnCoin(VendingMachine vm, int money, Money userMoney) {
+        if (money <= userMoney.getMoney()) {
+            return vm.getCoins();
+        }
+        return vm.calculateMinReturn(userMoney.getMoney());
     }
 }
