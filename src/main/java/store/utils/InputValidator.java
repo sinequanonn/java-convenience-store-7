@@ -8,4 +8,20 @@ public class InputValidator {
             throw new IllegalArgumentException(ErrorMessage.INVALID_VM_MONEY.getMessage());
         }
     }
+
+    public static void validateItemMoney(int money) {
+        if (money % 10 != 0) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_ITEM_MONEY.getMessage());
+        }
+
+        if (money < 100) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_ITEM_MONEY_RANGE.getMessage());
+        }
+    }
+
+    public static void validateItemAmount(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT_RANGE.getMessage());
+        }
+    }
 }

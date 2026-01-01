@@ -1,5 +1,7 @@
 package store.controller;
 
+import store.domain.Item;
+import store.domain.Items;
 import store.domain.VendingMachine;
 import store.service.VMService;
 import store.utils.InputConverter;
@@ -7,6 +9,9 @@ import store.utils.InputValidator;
 import store.view.InputView;
 import store.view.OutputView;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 public class VMController {
@@ -25,6 +30,13 @@ public class VMController {
         VendingMachine vm = vmService.createVM(money);
         outputView.printVMCoinStatus(vm.getCoins());
 
+        Items items = inputItems();
+        Map<String, Item> itemList = items.getItems();
+        for (String s : itemList.keySet()) {
+            System.out.println(s);
+            Item item = itemList.get(s);
+            System.out.println("item = " + item.getPrice() + " " + item.getAmount());
+        }
     }
 
     private <T> T execute(Supplier<T> inputSupplier) {
@@ -43,6 +55,30 @@ public class VMController {
             InputValidator.validateVMInputMoney(money);
 
             return money;
+        });
+    }
+
+    private Items inputItems() {
+        return execute(() -> {
+            Map<String, Item> items = new HashMap<>();
+            String input = inputView.inputItems();
+            List<String> list = InputConverter.convertStrToList(input);
+            for (String s : list) {
+                String[] split = s.split(",");
+                if (split.length != 3) {
+                    throw new IllegalArgumentException("유효하지 않은 상품 입력입니다.");
+                }
+                String itemName = split[0];
+                String moneyStr = split[1];
+                int itemMoney = InputConverter.convertStrToInt(moneyStr);
+                InputValidator.validateItemMoney(itemMoney);
+                String amountStr = split[2];
+                int itemAmount = InputConverter.convertStrToInt(amountStr);
+                InputValidator.validateItemAmount(itemAmount);
+                Item item = new Item(itemName, itemMoney, itemAmount);
+                items.put(itemName, item);
+            }
+            return new Items(items);
         });
     }
 }
