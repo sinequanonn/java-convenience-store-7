@@ -4,6 +4,7 @@ import store.domain.Item;
 import store.domain.Items;
 import store.domain.Money;
 import store.domain.VendingMachine;
+import store.exception.ErrorMessage;
 import store.service.VMService;
 import store.utils.InputConverter;
 import store.utils.InputValidator;
@@ -32,10 +33,13 @@ public class VMController {
         outputView.printVMCoinStatus(vm.getCoins());
 
         Items items = inputItems(); // 상품들
-
         Money userMoney = inputUserMoney();
 
-        //
+        while (vmService.checkItemSoldOut(items) || vmService.canBuyWithUserMoney(items, userMoney)) {
+            outputView.printUserMoneyStatus(userMoney.getMoney());
+            String itemName = inputBuyingItem(items);
+            vmService.buyItem(items, itemName, userMoney);
+        }
     }
 
     private <T> T execute(Supplier<T> inputSupplier) {
@@ -87,5 +91,19 @@ public class VMController {
             InputValidator.validateUserMoney(userMoney);
             return new Money(userMoney);
         });
+    }
+
+    private String inputBuyingItem(Items items) {
+        return execute(() -> {
+            String itemName = inputView.inputBuyingItem();
+            validateExistItem(items, itemName);
+            return itemName;
+        });
+    }
+
+    private void validateExistItem(Items items, String itemName) {
+        if (!items.existItem(itemName)) {
+            throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_ITEM.getMessage());
+        }
     }
 }

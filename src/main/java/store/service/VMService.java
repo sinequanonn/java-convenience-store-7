@@ -1,8 +1,6 @@
 package store.service;
 
-import store.domain.Coin;
-import store.domain.RandomNumberGenerator;
-import store.domain.VendingMachine;
+import store.domain.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,7 +13,6 @@ public class VMService {
     }
 
     public VendingMachine createVM(int targetMoney) {
-        // 여기서 무작위로 동전 생성하기 하면 될 듯?
         int money = 0;
         Map<Coin, Integer> coins = new HashMap<>();
         while (money != targetMoney) {
@@ -28,5 +25,29 @@ public class VMService {
             money += newMoney;
         }
         return new VendingMachine(coins);
+    }
+
+    public void buyItem(Items items, String itemName, Money userMoney) {
+        Item item = items.findByName(itemName);
+        int itemPrice = item.getPrice();
+        if (userMoney.canBuy(itemPrice)) {
+            userMoney.spendMoney(itemPrice);
+            item.isSold();
+        }
+    }
+
+    public boolean canBuyWithUserMoney(Items items, Money userMoney) {
+        return userMoney.getMoney() > items.findItemMinPrice();
+    }
+
+    public boolean checkItemSoldOut(Items items) {
+        Map<String, Item> itemList = items.getItems();
+        int soldCount = 0;
+        for (Item item : itemList.values()) {
+            if (!item.isNotSoldOut()) {
+                soldCount += 1;
+            }
+        }
+        return itemList.size() == soldCount;
     }
 }

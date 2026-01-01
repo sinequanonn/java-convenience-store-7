@@ -17,8 +17,8 @@ public class Item {
         }
     }
 
-    public boolean isSoldOut() {
-        return amount == 0;
+    public boolean isNotSoldOut() {
+        return amount > 0;
     }
 
     public String getName() {

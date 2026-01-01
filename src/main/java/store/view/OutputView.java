@@ -8,6 +8,7 @@ import java.util.Map;
 public class OutputView {
     private static final String COIN_STATUS_MESSAGE = "자판기가 보유한 동전";
     private static final String COIN_STATUS_FORMAT = "%d원 - %d개\n";
+    private static final String MONEY_STATUS_FORMAT = "투입 금액: %d원\n";
 
     public void printError(String message) {
         System.out.println(message);
@@ -19,6 +20,10 @@ public class OutputView {
         printCoinStatus(coins, Coin.COIN_100);
         printCoinStatus(coins, Coin.COIN_50);
         printCoinStatus(coins, Coin.COIN_10);
+    }
+
+    public void printUserMoneyStatus(int money) {
+        System.out.printf(MONEY_STATUS_FORMAT, money);
     }
 
     private void printCoinStatus(Map<Coin, Integer> coins, Coin coin) {
