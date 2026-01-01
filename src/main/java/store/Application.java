@@ -1,7 +1,12 @@
 package store;
 
+import store.controller.VMController;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        VMConfig vmConfig = new VMConfig();
+        VMController vmController = vmConfig.vmController();
+
+        vmController.run();
     }
 }
