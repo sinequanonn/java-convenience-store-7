@@ -1,8 +1,10 @@
 package store.exception;
 
 public enum ErrorMessage {
-    INVALID("유효하지 않습니다.");
+    INVALID_VM_MONEY("자판기 보유 금액은 10원 단위여야 합니다"),
+    INVALID_NUMBER_FORMAT("입력은 숫자여야 합니다.");
 
+    private static final String ERROR_PREFIX = "[ERROR] ";
     private final String message;
 
     ErrorMessage(final String message) {
@@ -10,6 +12,6 @@ public enum ErrorMessage {
     }
 
     public String getMessage() {
-        return message;
+        return ERROR_PREFIX + message;
     }
 }

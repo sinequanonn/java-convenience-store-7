@@ -1,8 +1,12 @@
 package store.controller;
 
 import store.service.VMService;
+import store.utils.InputConverter;
+import store.utils.InputValidator;
 import store.view.InputView;
 import store.view.OutputView;
+
+import java.util.function.Supplier;
 
 public class VMController {
     private final InputView inputView;
@@ -16,6 +20,25 @@ public class VMController {
     }
 
     public void run() {
+        int money = inputVMMoney();
+    }
 
+    private <T> T execute(Supplier<T> inputSupplier) {
+        while (true) {
+            try {
+                return inputSupplier.get();
+            } catch (IllegalArgumentException exception) {
+                outputView.printError(exception.getMessage());
+            }
+        }
+    }
+
+    private int inputVMMoney() {
+        return execute(() -> {
+            int money = InputConverter.convertStrToInt(inputView.inputVMMoney());
+            InputValidator.validateVMInputMoney(money);
+
+            return money;
+        });
     }
 }
