@@ -1,21 +1,36 @@
 package store.domain;
 
-import java.util.List;
+import java.util.*;
 
 public class Store {
-    private List<Product> products;
-    private List<PromotionProduct> promotionProducts;
+    private HashMap<String, Product> products;
+    private HashMap<String, PromotionProduct> promotionProducts;
 
-    public Store(List<Product> items, List<PromotionProduct> promotionItems) {
-        this.products = items;
-        this.promotionProducts = promotionItems;
+    public Store(HashMap<String, Product> products, HashMap<String, PromotionProduct> promotionProducts) {
+        this.products = products;
+        this.promotionProducts = promotionProducts;
     }
 
-    public List<Product> getProducts() {
+    public boolean existProduct(String name) {
+        return products.containsKey(name) || promotionProducts.containsKey(name);
+    }
+
+    public boolean canBuyProduct(String name, int quantity) {
+        int stockCount = products.get(name).getQuantity() + promotionProducts.get(name).getQuantity();
+        return stockCount >= quantity;
+    }
+
+    public Set<String> getProductNames() {
+        return products.keySet();
+    }
+
+    public Map<String, Product> getProducts() {
         return products;
     }
 
-    public List<PromotionProduct> getPromotionProducts() {
+    public Map<String, PromotionProduct> getPromotionProducts() {
         return promotionProducts;
     }
+
+
 }
