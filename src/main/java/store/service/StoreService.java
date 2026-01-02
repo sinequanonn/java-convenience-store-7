@@ -27,6 +27,14 @@ public class StoreService {
         return new Store(products, promotionProducts);
     }
 
+    public boolean isPromotionAvailable(Promotions promotions, Store store, String productName) {
+        if (!store.existPromotionProduct(productName)) {
+            return false;
+        }
+        PromotionProduct promotionProduct = store.findPromotionProductByName(productName);
+        return promotions.isValid(promotionProduct.getPromotionName());
+    }
+
     private static void extractProductInfo(String line, Map<String, Product> products, Map<String, PromotionProduct> promotionProducts) {
         String[] productInfo = line.split(",");
         Validator.validateProduct(productInfo);
@@ -45,8 +53,8 @@ public class StoreService {
         String[] promotionInfo = line.split(",");
         Validator.validatePromotion(promotionInfo);
         String promotionName = promotionInfo[0];
-        String buy = promotionInfo[1];
-        String get = promotionInfo[2];
+        int buy = InputConverter.convertStringToInt(promotionInfo[1]);
+        int get = InputConverter.convertStringToInt(promotionInfo[2]);
         LocalDate startDate = InputConverter.convertStringToLocalDate(promotionInfo[3]);
         LocalDate endDate = InputConverter.convertStringToLocalDate(promotionInfo[4]);
         return new Promotion(promotionName, buy, get, startDate, endDate);

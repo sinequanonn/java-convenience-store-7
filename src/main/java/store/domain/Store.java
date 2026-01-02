@@ -11,8 +11,16 @@ public class Store {
         this.promotionProducts = promotionProducts;
     }
 
+    public boolean existProducts(String name) {
+        return existProduct(name) || existPromotionProduct(name);
+    }
+
     public boolean existProduct(String name) {
-        return products.containsKey(name) || promotionProducts.containsKey(name);
+        return products.containsKey(name);
+    }
+
+    public boolean existPromotionProduct(String name) {
+        return promotionProducts.containsKey(name);
     }
 
     public boolean canBuyProduct(String name, int quantity) {
@@ -32,5 +40,11 @@ public class Store {
         return promotionProducts;
     }
 
+    public PromotionProduct findPromotionProductByName(String name) {
+        return promotionProducts.get(name);
+    }
 
+    public Product findProductByName(String name) {
+        return products.get(name);
+    }
 }

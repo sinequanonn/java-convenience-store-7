@@ -8,6 +8,7 @@ import store.utils.InputConverter;
 import store.view.InputView;
 import store.view.OutputView;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -33,7 +34,29 @@ public class StoreController {
         outputView.printWelcomeStoreMessage();
         outputView.printProductsStatus(store);
 
-        Map<String, Integer> purchaseProduct = inputPurchaseProducts(store);
+        //구매할 상품 목록 가져오기
+        Map<String, Integer> purchaseProductList = inputPurchaseProducts(store);
+        Map<String, Integer> purchasedPromotionProducts = new HashMap<>();
+        Map<String, Integer> purchasedProducts = new HashMap<>();
+
+
+        for (String productName : purchaseProductList.keySet()) {
+            Integer quantity = purchaseProductList.get(productName);
+            if (storeService.isPromotionAvailable(promotions, store, productName)) {
+                // 프로모션 적용이 가능하다!
+                //1. 먼저 프로모션 상품으로만 구매가 가능한지 확인
+                // -> 가능할 때 수량이 딱 맞는지, 개수가 부족한지 확인
+                //2.
+                PromotionProduct promotionProduct = store.findPromotionProductByName(productName);
+                int stock = promotionProduct.getQuantity();
+
+                if (quantity <= stock) {
+                    if (promotions.isApplied(productName, quantity)) {
+                        continue;
+                    }
+                }
+            }
+        }
     }
 
     private Map<String, Integer> inputPurchaseProducts(Store store) {
@@ -48,7 +71,7 @@ public class StoreController {
 
     private static void validateIfBuyProduct(Store store, Map<String, Integer> purchaseProducts) {
         for (String name : purchaseProducts.keySet()) {
-            if (!store.existProduct(name)) {
+            if (!store.existProducts(name)) {
                 throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_PRODUCT.getMessage());
             }
             if (!store.canBuyProduct(name, purchaseProducts.get(name))) {

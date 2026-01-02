@@ -4,12 +4,12 @@ import java.time.LocalDate;
 
 public class Promotion {
     private final String name;
-    private final String buy;
-    private final String get;
+    private final int buy;
+    private final int get;
     private final LocalDate startDate;
     private final LocalDate endDate;
 
-    public Promotion(String name, String buy, String get, LocalDate startDate, LocalDate endDate) {
+    public Promotion(String name, int buy, int get, LocalDate startDate, LocalDate endDate) {
         this.name = name;
         this.buy = buy;
         this.get = get;
@@ -19,5 +19,14 @@ public class Promotion {
 
     public String getName() {
         return name;
+    }
+
+    public boolean isValid() {
+        LocalDate now = LocalDate.now();
+        return now.isBefore(endDate) && now.isAfter(startDate);
+    }
+
+    public boolean isApplied(int quantity) {
+        return (quantity % (buy + get)) == 0;
     }
 }
