@@ -1,6 +1,7 @@
 package store;
 
 import store.controller.StoreController;
+import store.io.FileReader;
 import store.service.StoreService;
 import store.view.InputView;
 import store.view.OutputView;
@@ -10,6 +11,7 @@ public class StoreConfig {
     private OutputView outputView;
     private StoreService storeService;
     private StoreController storeController;
+    private FileReader fileReader;
 
     private InputView inputView() {
         if (inputView == null) {
@@ -32,9 +34,16 @@ public class StoreConfig {
         return storeService;
     }
 
+    private FileReader fileReader() {
+        if (fileReader == null) {
+            fileReader = new FileReader();
+        }
+        return fileReader;
+    }
+
     public StoreController storeController() {
         if (storeController == null) {
-            storeController = new StoreController(inputView(), outputView(), storeService());
+            storeController = new StoreController(inputView(), outputView(), storeService(), fileReader());
         }
         return storeController;
     }
