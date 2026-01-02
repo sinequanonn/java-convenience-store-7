@@ -28,4 +28,8 @@ public class PromotionProduct {
     public String getPromotionName() {
         return promotionName;
     }
+
+    public boolean isSameName(String name) {
+        return name.equals(this.name);
+    }
 }

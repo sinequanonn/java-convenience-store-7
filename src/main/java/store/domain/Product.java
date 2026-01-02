@@ -11,6 +11,10 @@ public class Product {
         this.quantity = quantity;
     }
 
+    public boolean isSameName(String name) {
+        return name.equals(this.name);
+    }
+
     public String getName() {
         return name;
     }

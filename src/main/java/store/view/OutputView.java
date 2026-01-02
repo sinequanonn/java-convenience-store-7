@@ -5,6 +5,8 @@ import store.domain.PromotionProduct;
 import store.domain.Store;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class OutputView {
     private static final String WELCOME_MESSAGE = "안녕하세요. w편의점입니다.";
@@ -29,39 +31,45 @@ public class OutputView {
     public void printProductsStatus(Store store) {
         System.out.println(PRODUCT_STATUS_MESSAGE);
         printEmptyLine();
-        printProductStatus(store.getProducts());
-        printPromotionProductStatus(store.getPromotionProducts());
-    }
-
-    private void printProductStatus(List<Product> products) {
-        for (Product product : products) {
-            if (product.getQuantity() == 0) {
-                System.out.printf(PRODUCT_STATUS_ZERO_FORMAT,
-                        product.getName(),
-                        product.getPrice());
-                continue;
+        Set<String> productNames = store.getProductNames();
+        Map<String, Product> products = store.getProducts();
+        Map<String, PromotionProduct> promotionProducts = store.getPromotionProducts();
+        for (String productName : productNames) {
+            if (promotionProducts.containsKey(productName)) {
+                printPromotionProductStatus(promotionProducts.get(productName));
             }
-            System.out.printf(PRODUCT_STATUS_FORMAT,
-                    product.getName(),
-                    product.getPrice(),
-                    product.getQuantity());
+            if (products.containsKey(productName)) {
+                printProductStatus(products.get(productName));
+            }
         }
+        printEmptyLine();
     }
 
-    private void printPromotionProductStatus(List<PromotionProduct> promotionProducts) {
-        for (PromotionProduct promotionProduct : promotionProducts) {
-            if (promotionProduct.getQuantity() == 0) {
-                System.out.printf(PROMOTION_PRODUCT_STATUS_ZERO_FORMAT,
-                        promotionProduct.getName(),
-                        promotionProduct.getPrice(),
-                        promotionProduct.getPromotionName());
-                continue;
-            }
-            System.out.printf(PROMOTION_PRODUCT_STATUS_FORMAT,
+    private void printProductStatus(Product product) {
+        if (product.getQuantity() == 0) {
+            System.out.printf(PRODUCT_STATUS_ZERO_FORMAT,
+                    product.getName(),
+                    product.getPrice());
+            return;
+        }
+        System.out.printf(PRODUCT_STATUS_FORMAT,
+                product.getName(),
+                product.getPrice(),
+                product.getQuantity());
+    }
+
+    private void printPromotionProductStatus(PromotionProduct promotionProduct) {
+        if (promotionProduct.getQuantity() == 0) {
+            System.out.printf(PROMOTION_PRODUCT_STATUS_ZERO_FORMAT,
                     promotionProduct.getName(),
                     promotionProduct.getPrice(),
-                    promotionProduct.getQuantity(),
                     promotionProduct.getPromotionName());
+            return;
         }
+        System.out.printf(PROMOTION_PRODUCT_STATUS_FORMAT,
+                promotionProduct.getName(),
+                promotionProduct.getPrice(),
+                promotionProduct.getQuantity(),
+                promotionProduct.getPromotionName());
     }
 }

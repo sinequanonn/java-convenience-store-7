@@ -5,10 +5,7 @@ import store.utils.InputConverter;
 import store.utils.Validator;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class StoreService {
 
@@ -22,15 +19,15 @@ public class StoreService {
     }
 
     public Store initiateStore(List<String> lines) {
-        List<Product> products = new ArrayList<>();
-        List<PromotionProduct> promotionProducts = new ArrayList<>();
+        HashMap<String, Product> products = new LinkedHashMap<>();
+        HashMap<String, PromotionProduct> promotionProducts = new LinkedHashMap<>();
         for (String line : lines) {
             extractProductInfo(line, products, promotionProducts);
         }
         return new Store(products, promotionProducts);
     }
 
-    private static void extractProductInfo(String line, List<Product> products, List<PromotionProduct> promotionProducts) {
+    private static void extractProductInfo(String line, Map<String, Product> products, Map<String, PromotionProduct> promotionProducts) {
         String[] productInfo = line.split(",");
         Validator.validateProduct(productInfo);
         String name = productInfo[0];
@@ -38,10 +35,10 @@ public class StoreService {
         int quantity = InputConverter.convertStringToInt(productInfo[2]);
         String promotionName = productInfo[3];
         if (promotionName.equals("null")) {
-            products.add(new Product(name, price, quantity));
+            products.put(name, new Product(name, price, quantity));
             return;
         }
-        promotionProducts.add(new PromotionProduct(name, price, quantity, promotionName));
+        promotionProducts.put(name, new PromotionProduct(name, price, quantity, promotionName));
     }
 
     private Promotion extractedPromotionInfo(String line) {
