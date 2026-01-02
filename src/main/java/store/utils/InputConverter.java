@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
 public class InputConverter {
-    public int convertStringToInt(String input) {
+    public static int convertStringToInt(String input) {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException exception) {
@@ -14,7 +14,7 @@ public class InputConverter {
         }
     }
 
-    public LocalDate convertStringToLocalDate(String input) {
+    public static LocalDate convertStringToLocalDate(String input) {
         try {
             return LocalDate.parse(input);
         } catch (DateTimeParseException exception) {

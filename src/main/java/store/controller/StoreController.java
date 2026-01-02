@@ -1,12 +1,12 @@
 package store.controller;
 
-import store.domain.Promotion;
-import store.domain.Promotions;
+import store.domain.*;
 import store.io.FileReader;
 import store.service.StoreService;
 import store.view.InputView;
 import store.view.OutputView;
 
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -26,10 +26,15 @@ public class StoreController {
     public void run() {
         // 프로모션 정보 불러오기
         Promotions promotions = storeService.initiatePromotion(fileReader.readPromotionFile());
-
-        Map<String, Promotion> promotionList = promotions.getPromotions();
-        for (String s : promotionList.keySet()) {
-            System.out.println("s = " + s);
+        // 편의점 초기화
+        Store store = storeService.initiateStore(fileReader.readProductFile());
+        List<Product> products = store.getProducts();
+        for (Product product : products) {
+            System.out.println("product = " + product.getName() + " " + product.getPrice() + " " +product.getQuantity());
+        }
+        List<PromotionProduct> promotionProducts = store.getPromotionProducts();
+        for (PromotionProduct promotionProduct : promotionProducts) {
+            System.out.println("promotionProduct = " + promotionProduct.getName() + " " + promotionProduct.getPrice() + " " + promotionProduct.getQuantity() + " " + promotionProduct.getPromotionName());
         }
     }
 
