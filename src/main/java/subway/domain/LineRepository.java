@@ -33,4 +33,8 @@ public class LineRepository {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(ErrorMessage.NOT_FOUND_LINE.getMessage()));
     }
+
+    public static List<Line> findAll() {
+        return lines;
+    }
 }

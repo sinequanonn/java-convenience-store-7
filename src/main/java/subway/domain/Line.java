@@ -44,4 +44,8 @@ public class Line {
         return stations.stream()
                 .anyMatch(station -> station.equals(stationName));
     }
+
+    public List<String> getStations() {
+        return stations;
+    }
 }

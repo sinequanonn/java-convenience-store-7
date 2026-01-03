@@ -6,6 +6,8 @@ import subway.domain.Station;
 import subway.domain.StationRepository;
 import subway.exception.ErrorMessage;
 
+import java.util.List;
+
 public class SubwayService {
 
     public void createStation(String name) {
@@ -64,5 +66,9 @@ public class SubwayService {
     public boolean checkExistStationInLine(String lineName, String stationName) {
         Line line = LineRepository.findByName(lineName);
         return line.existStation(stationName);
+    }
+
+    public List<Line> findAllLines() {
+        return LineRepository.findAll();
     }
 }

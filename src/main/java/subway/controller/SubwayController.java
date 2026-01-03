@@ -1,5 +1,6 @@
 package subway.controller;
 
+import subway.domain.Line;
 import subway.domain.menu.LineMenu;
 import subway.domain.menu.MainMenu;
 import subway.domain.menu.SectionMenu;
@@ -11,6 +12,7 @@ import subway.utils.Validator;
 import subway.view.InputView;
 import subway.view.OutputView;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class SubwayController {
@@ -41,8 +43,18 @@ public class SubwayController {
             }
             if (select.equals(MainMenu.FOURTH.getOrder())) {
                 //TODO - 지하철 노선도 출력
+                executeSubwayMapPrinter();
             }
         } while (!select.equals(MainMenu.QUIT.getOrder()));
+    }
+
+    private void executeSubwayMapPrinter() {
+        List<Line> lines = subwayService.findAllLines();
+        outputView.printSubwayMapMessage();
+        for (Line line : lines) {
+            outputView.printLineName(line.getName());
+            outputView.printLineSections(line.getStations());
+        }
     }
 
     private void executeStationManager() {

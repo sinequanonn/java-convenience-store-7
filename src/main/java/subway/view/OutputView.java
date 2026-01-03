@@ -1,12 +1,16 @@
 package subway.view;
 
+import subway.domain.Line;
 import subway.domain.menu.LineMenu;
 import subway.domain.menu.MainMenu;
 import subway.domain.menu.SectionMenu;
 import subway.domain.menu.StationMenu;
 
+import java.util.List;
+
 public class OutputView {
     private static final String INFO_PREFIX = "[INFO] ";
+
     private static final String MAIN_MENU_MESSAGE = "## 메인 화면";
     private static final String STATION_MENU_MESSAGE = "## 역 관리 화면";
     private static final String LINE_MENU_MESSAGE = "## 노선 관리 화면";
@@ -15,6 +19,8 @@ public class OutputView {
     private static final String STATION_CREATE_MESSAGE = "지하철 역이 등록되었습니다.";
     private static final String LINE_CREATE_MESSAGE = "지하철 노선이 등록되었습니다.";
     private static final String SECTION_REGISTER_MESSAGE = "구간이 등록되었습니다.";
+    private static final String SUBWAY_MAP_MESSAGE = "## 지하철 노선도";
+    private static final String HYPHEN = "---";
 
     public void printError(String message) {
         System.out.println(message);
@@ -72,5 +78,25 @@ public class OutputView {
     public void printSuccessRegisterSection() {
         printEmptyLine();
         System.out.println(INFO_PREFIX + SECTION_REGISTER_MESSAGE);
+    }
+
+    public void printSubwayMapMessage() {
+        System.out.println(SUBWAY_MAP_MESSAGE);
+    }
+
+    public void printLineStatus(Line line) {
+
+    }
+
+    public void printLineName(String name) {
+        System.out.println(INFO_PREFIX + name);
+        System.out.println(INFO_PREFIX + HYPHEN);
+    }
+
+    public void printLineSections(List<String> names) {
+        for (String name : names) {
+            System.out.println(INFO_PREFIX + name);
+        }
+        printEmptyLine();
     }
 }
