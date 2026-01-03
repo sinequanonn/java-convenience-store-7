@@ -5,6 +5,5 @@ import java.util.List;
 import java.util.Map;
 
 public class PairGroupRepository {
-    Map<Pair, List<PairCrew>> pairGroup = new HashMap<>();
-
+    private static Map<Pair, List<PairCrew>> pairGroup = new HashMap<>();
 }

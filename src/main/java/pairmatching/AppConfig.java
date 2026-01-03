@@ -1,9 +1,15 @@
 package pairmatching;
 
 import pairmatching.controller.PairMatchingController;
+import pairmatching.domain.Course;
+import pairmatching.domain.CrewRepository;
+import pairmatching.io.FileReaderService;
 import pairmatching.service.PairMatchingService;
+import pairmatching.utils.InputConverter;
 import pairmatching.view.InputView;
 import pairmatching.view.OutputView;
+
+import java.util.List;
 
 public class AppConfig {
     private InputView inputView;
@@ -37,5 +43,15 @@ public class AppConfig {
             pairMatchingController = new PairMatchingController(inputView(), outputView(), pairMatchingService());
         }
         return pairMatchingController;
+    }
+
+    public void initCrews() {
+        String backendCrew = FileReaderService.readBackendCrew().getFirst();
+        String frontendCrew = FileReaderService.readFrontedCrew().getFirst();
+
+        List<String> backendCrewNames = InputConverter.convertStrToList(backendCrew);
+        List<String> frontendCrewNames = InputConverter.convertStrToList(frontendCrew);
+        CrewRepository.addCrews(Course.BACKEND, backendCrewNames);
+        CrewRepository.addCrews(Course.FRONTEND, frontendCrewNames);
     }
 }

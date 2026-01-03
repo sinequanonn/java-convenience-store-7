@@ -1,5 +1,6 @@
 package pairmatching.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Crews {
@@ -11,7 +12,19 @@ public class Crews {
         this.crews = crews;
     }
 
-    public static Crews of(Course course, List<Crew> crews) {
-        return new Crews(course, crews);
+    public static Crews of(Course course, List<String> crewNames) {
+        List<Crew> newCrew = new ArrayList<>();
+        for (String name : crewNames) {
+            newCrew.add(new Crew(name));
+        }
+        return new Crews(course, newCrew);
+    }
+
+    public Course getCourse() {
+        return course;
+    }
+
+    public List<Crew> getCrews() {
+        return crews;
     }
 }

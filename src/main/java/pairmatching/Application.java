@@ -8,6 +8,7 @@ public class Application {
         PairMatchingController pairMatchingController =
                 appConfig.pairMatchingController();
 
+        appConfig.initCrews();
         pairMatchingController.run();
     }
 }
