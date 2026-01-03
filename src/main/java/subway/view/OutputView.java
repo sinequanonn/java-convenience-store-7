@@ -1,9 +1,12 @@
 package subway.view;
 
+import subway.domain.menu.LineMenu;
 import subway.domain.menu.MainMenu;
+import subway.domain.menu.StationMenu;
 
 public class OutputView {
     private static final String MAIN_MENU_MESSAGE = "## 메인 화면";
+    private static final String STATION_MENU_MESSAGE = "## 역 관리 화면";
     private static final String MENU_FORMAT = "%s. %s\n";
 
     public void printError(String message) {
@@ -17,7 +20,14 @@ public class OutputView {
         System.out.printf(MENU_FORMAT, MainMenu.THIRD.getOrder(), MainMenu.THIRD.getMessage());
         System.out.printf(MENU_FORMAT, MainMenu.FOURTH.getOrder(), MainMenu.FOURTH.getMessage());
         System.out.printf(MENU_FORMAT, MainMenu.QUIT.getOrder(), MainMenu.QUIT.getMessage());
-        printEmptyLine();
+    }
+
+    public void printStationMenu() {
+        System.out.println(STATION_MENU_MESSAGE);
+        System.out.printf(MENU_FORMAT, StationMenu.FIRST.getOrder(), StationMenu.FIRST.getMessage());
+        System.out.printf(MENU_FORMAT, StationMenu.SECOND.getOrder(), StationMenu.SECOND.getMessage());
+        System.out.printf(MENU_FORMAT, StationMenu.THIRD.getOrder(), StationMenu.THIRD.getMessage());
+        System.out.printf(MENU_FORMAT, StationMenu.BACK.getOrder(), StationMenu.BACK.getMessage());
     }
 
     private void printEmptyLine() {

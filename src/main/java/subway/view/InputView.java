@@ -5,7 +5,8 @@ import camp.nextstep.edu.missionutils.Console;
 public class InputView {
     private static final String SELECTION_MESSAGE = "## 원하는 기능을 선택하세요.";
 
-    public String inputMainSelection() {
+    public String inputMenuSelection() {
+        printEmptyLine();
         System.out.println(SELECTION_MESSAGE);
         return Console.readLine();
     }
