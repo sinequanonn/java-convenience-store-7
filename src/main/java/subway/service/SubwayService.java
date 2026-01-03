@@ -6,8 +6,6 @@ import subway.domain.Station;
 import subway.domain.StationRepository;
 import subway.exception.ErrorMessage;
 
-import java.util.LinkedList;
-
 public class SubwayService {
 
     public void createStation(String name) {
@@ -51,5 +49,20 @@ public class SubwayService {
         if (LineRepository.isContain(lineName)) {
             throw new IllegalArgumentException(ErrorMessage.DUPLICATED_STATION_NAME.getMessage());
         }
+    }
+
+    public void addSection(String lineName, String stationName, int order) {
+        Line line = LineRepository.findByName(lineName);
+        line.addSection(stationName, order);
+    }
+
+    public boolean checkValidLineOrder(String lineName, int order) {
+        Line line = LineRepository.findByName(lineName);
+        return line.isValidOrder(order);
+    }
+
+    public boolean checkExistStationInLine(String lineName, String stationName) {
+        Line line = LineRepository.findByName(lineName);
+        return line.existStation(stationName);
     }
 }

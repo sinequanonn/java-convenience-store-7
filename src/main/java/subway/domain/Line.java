@@ -33,6 +33,15 @@ public class Line {
     }
 
     public void addSection(String stationName, int order) {
-        stations.add(order+1, stationName);
+        stations.add(order-1, stationName);
+    }
+
+    public boolean isValidOrder(int order) {
+        return stations.size() >= order;
+    }
+
+    public boolean existStation(String stationName) {
+        return stations.stream()
+                .anyMatch(station -> station.equals(stationName));
     }
 }

@@ -17,6 +17,12 @@ public class Validator {
         }
     }
 
+    public static void validateOrderRange(int order) {
+        if (order <= 0) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_ORDER_RANGE.getMessage());
+        }
+    }
+
     public void validateMenuSelection() {
 
     }

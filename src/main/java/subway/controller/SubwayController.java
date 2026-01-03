@@ -2,9 +2,11 @@ package subway.controller;
 
 import subway.domain.menu.LineMenu;
 import subway.domain.menu.MainMenu;
+import subway.domain.menu.SectionMenu;
 import subway.domain.menu.StationMenu;
 import subway.exception.ErrorMessage;
 import subway.service.SubwayService;
+import subway.utils.InputConverter;
 import subway.utils.Validator;
 import subway.view.InputView;
 import subway.view.OutputView;
@@ -35,6 +37,7 @@ public class SubwayController {
             }
             if (select.equals(MainMenu.THIRD.getOrder())) {
                 //TODO - 구간 관리
+                executeSectionManager();
             }
             if (select.equals(MainMenu.FOURTH.getOrder())) {
                 //TODO - 지하철 노선도 출력
@@ -85,7 +88,60 @@ public class SubwayController {
         } while (!lineSelection.equals(LineMenu.BACK.getOrder()));
     }
 
+    private void executeSectionManager() {
+        String sectionSelection;
+        do {
+            outputView.printSectionMenu();
+            sectionSelection = inputSectionSelection();
+            if (sectionSelection.equals(SectionMenu.FIRST.getOrder())) {
+                // TODO - 구간 등록
+                String lineName = inputLineNameForRegisterSection();
+                String stationName = inputStationNameForRegisterSection(lineName);
+                int order = inputOrderForRegisterSection(lineName);
+                subwayService.addSection(lineName, stationName, order);
+                outputView.printSuccessRegisterSection();
+                break;
+            }
+            if (sectionSelection.equals(SectionMenu.SECOND.getOrder())) {
+                // TODO - 구간 삭제
+            }
 
+        } while (!sectionSelection.equals(SectionMenu.BACK.getOrder()));
+    }
+
+    private int inputOrderForRegisterSection(String lineName) {
+        return execute(() -> {
+            int order = InputConverter.convertStrToInt(inputView.inputOrderForRegisterSection());
+            Validator.validateOrderRange(order);
+            if (!subwayService.checkValidLineOrder(lineName, order)) {
+                throw new IllegalArgumentException(ErrorMessage.INVALID_ORDER_RANGE.getMessage());
+            }
+            return order;
+        });
+    }
+
+    private String inputStationNameForRegisterSection(String lineName) {
+        return execute(() -> {
+            String stationName = inputView.inputStationNameForRegisterSection();
+            if (!subwayService.existStation(stationName)) {
+                throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_LINE.getMessage());
+            }
+            if (subwayService.checkExistStationInLine(lineName, stationName)) {
+                throw new IllegalArgumentException(ErrorMessage.ALREADY_EXIST_IN_LINE.getMessage());
+            }
+            return stationName;
+        });
+    }
+
+    private String inputLineNameForRegisterSection() {
+        return execute(() -> {
+            String lineName = inputView.inputLineNameForRegisterSection();
+            if (!subwayService.existLine(lineName)) {
+                throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_LINE.getMessage());
+            }
+            return lineName;
+        });
+    }
 
     private <T> T execute(Supplier<T> input) {
         while (true) {
@@ -132,6 +188,16 @@ public class SubwayController {
         return execute(() -> {
             String input = inputView.inputMenuSelection();
             if (!LineMenu.contains(input)) {
+                throw new IllegalArgumentException(ErrorMessage.INVALID_MENU_SELECTION.getMessage());
+            }
+            return input;
+        });
+    }
+
+    private String inputSectionSelection() {
+        return execute(() -> {
+            String input = inputView.inputMenuSelection();
+            if (!SectionMenu.contains(input)) {
                 throw new IllegalArgumentException(ErrorMessage.INVALID_MENU_SELECTION.getMessage());
             }
             return input;

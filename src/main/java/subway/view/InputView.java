@@ -2,10 +2,15 @@ package subway.view;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.stream.DoubleStream;
+
 public class InputView {
     private static final String SELECTION_MESSAGE = "## 원하는 기능을 선택하세요.";
     private static final String INPUT_STATION_NAME_MESSAGE = "## 등록할 역 이름을 입력하세요.";
     private static final String INPUT_LINE_NAME_MESSAGE = "## 등록할 노선 이름을 입력하세요.";
+    private static final String INPUT_LINE_NAME = "## 노선을 입력하세요.";
+    private static final String INPUT_STATION_NAME = "## 역이름을 입력하세요.";
+    private static final String INPUT_ORDER_MESSAGE = "## 순서를 입력하세요.";
     private static final String INPUT_LINE_FIRST_STATION_MESSAGE = "## 등록할 노선의 상행 종점역 이름을 입력하세요.";
     private static final String INPUT_LINE_LAST_STATION_MESSAGE = "## 등록할 노선의 하행 종점역 이름을 입력하세요.";
 
@@ -45,6 +50,21 @@ public class InputView {
     public String inputLineLastStationName() {
         printEmptyLine();
         System.out.println(INPUT_LINE_LAST_STATION_MESSAGE);
+        return Console.readLine();
+    }
+
+    public String inputLineNameForRegisterSection() {
+        System.out.println(INPUT_LINE_NAME);
+        return Console.readLine();
+    }
+
+    public String inputStationNameForRegisterSection() {
+        System.out.println(INPUT_STATION_NAME);
+        return Console.readLine();
+    }
+
+    public String inputOrderForRegisterSection() {
+        System.out.println(INPUT_ORDER_MESSAGE);
         return Console.readLine();
     }
 }

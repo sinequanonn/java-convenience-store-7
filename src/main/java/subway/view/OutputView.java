@@ -2,6 +2,7 @@ package subway.view;
 
 import subway.domain.menu.LineMenu;
 import subway.domain.menu.MainMenu;
+import subway.domain.menu.SectionMenu;
 import subway.domain.menu.StationMenu;
 
 public class OutputView {
@@ -9,9 +10,11 @@ public class OutputView {
     private static final String MAIN_MENU_MESSAGE = "## 메인 화면";
     private static final String STATION_MENU_MESSAGE = "## 역 관리 화면";
     private static final String LINE_MENU_MESSAGE = "## 노선 관리 화면";
+    private static final String SECTION_MENU_MESSAGE = "## 구간 관리 화면";
     private static final String MENU_FORMAT = "%s. %s\n";
     private static final String STATION_CREATE_MESSAGE = "지하철 역이 등록되었습니다.";
     private static final String LINE_CREATE_MESSAGE = "지하철 노선이 등록되었습니다.";
+    private static final String SECTION_REGISTER_MESSAGE = "구간이 등록되었습니다.";
 
     public void printError(String message) {
         System.out.println(message);
@@ -44,6 +47,14 @@ public class OutputView {
         System.out.printf(MENU_FORMAT, LineMenu.BACK.getOrder(), LineMenu.BACK.getMessage());
     }
 
+    public void printSectionMenu() {
+        printEmptyLine();
+        System.out.println(SECTION_MENU_MESSAGE);
+        System.out.printf(MENU_FORMAT, SectionMenu.FIRST.getOrder(), SectionMenu.FIRST.getMessage());
+        System.out.printf(MENU_FORMAT, SectionMenu.SECOND.getOrder(), SectionMenu.SECOND.getMessage());
+        System.out.printf(MENU_FORMAT, SectionMenu.BACK.getOrder(), SectionMenu.BACK.getMessage());
+    }
+
     public void printSuccessCreateStationMessage() {
         printEmptyLine();
         System.out.println(INFO_PREFIX + STATION_CREATE_MESSAGE);
@@ -56,5 +67,10 @@ public class OutputView {
     public void printSuccessCreateLineMessage() {
         printEmptyLine();
         System.out.println(INFO_PREFIX + LINE_CREATE_MESSAGE);
+    }
+
+    public void printSuccessRegisterSection() {
+        printEmptyLine();
+        System.out.println(INFO_PREFIX + SECTION_REGISTER_MESSAGE);
     }
 }
