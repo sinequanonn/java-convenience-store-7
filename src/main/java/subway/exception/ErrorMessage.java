@@ -10,7 +10,8 @@ public enum ErrorMessage {
     ALREADY_EXIST_IN_LINE("이미 노선에 존재하는 역입니다."),
     NOT_FOUND_LINE("존재하지 않는 노선입니다."),
     INVALID_ORDER_RANGE("유효하지 않은 순서 번호입니다."),
-    REGISTERED_IN_LINE("노선에 역이 등록되어 있어 삭제할 수 없습니다");
+    REGISTERED_IN_LINE("노선에 역이 등록되어 있어 삭제할 수 없습니다"),
+    INVALID_DELETE_CONDITION("노선에 역이 2개인 경우는 삭제할 수 없습니다.");
 
     private static final String ERROR_PREFIX = "[ERROR] ";
     private final String message;

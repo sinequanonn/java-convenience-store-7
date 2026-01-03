@@ -123,10 +123,35 @@ public class SubwayController {
             }
             if (sectionSelection.equals(SectionMenu.SECOND.getOrder())) {
                 // TODO - 구간 삭제
+                String lineName = inputDeleteSectionLineName();
+                String stationsName = inputDeleteSectionStationName(lineName);
+                subwayService.deleteSection(lineName, stationsName);
+                outputView.printSuccessDeleteSectionMessage();
                 break;
             }
 
         } while (!sectionSelection.equals(SectionMenu.BACK.getOrder()));
+    }
+
+    private String inputDeleteSectionLineName() {
+        return execute(() -> {
+            String lineName = inputView.inputDeleteSectionLineName();
+            if (!subwayService.existLine(lineName)) {
+                throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_LINE.getMessage());
+            }
+            Validator.validateLineLength(subwayService.getSectionSize(lineName));
+            return lineName;
+        });
+    }
+
+    private String inputDeleteSectionStationName(String lineName) {
+        return execute(() -> {
+            String stationName = inputView.inputDeleteSectionStationName();
+            if (!subwayService.checkExistStationInLine(lineName, stationName)) {
+                throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_STATION.getMessage());
+            }
+            return stationName;
+        });
     }
 
     private String inputDeleteLineName() {

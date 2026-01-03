@@ -23,6 +23,7 @@ public class OutputView {
     private static final String HYPHEN = "---";
     private static final String STATION_DELETE_MESSAGE = "지하철 역이 삭제되었습니다.";
     private static final String LINE_DELETE_MESSAGE = "지하철 노선이 삭제되었습니다.";
+    private static final String SECTION_DELETE_MESSAGE = "구간이 삭제되었습니다.";
 
     public void printError(String message) {
         System.out.println(message);
@@ -123,5 +124,11 @@ public class OutputView {
         System.out.println(INFO_PREFIX + LINE_DELETE_MESSAGE);
         printEmptyLine();
 
+    }
+
+    public void printSuccessDeleteSectionMessage() {
+        printEmptyLine();
+        System.out.println(INFO_PREFIX + SECTION_DELETE_MESSAGE);
+        printEmptyLine();
     }
 }

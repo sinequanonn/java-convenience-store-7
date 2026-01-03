@@ -2,6 +2,7 @@ package subway.domain;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 
 public class Line {
     private String name;
@@ -47,5 +48,13 @@ public class Line {
 
     public List<String> getStations() {
         return stations;
+    }
+
+    public int getSectionSize() {
+        return stations.size();
+    }
+
+    public void deleteStation(String name) {
+        stations.remove(name);
     }
 }

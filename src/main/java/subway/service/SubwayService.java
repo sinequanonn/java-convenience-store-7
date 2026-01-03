@@ -92,4 +92,14 @@ public class SubwayService {
     public void deleteLine(String lineName) {
         LineRepository.deleteLineByName(lineName);
     }
+
+    public int getSectionSize(String lineName) {
+        Line line = LineRepository.findByName(lineName);
+        return line.getSectionSize();
+    }
+
+    public void deleteSection(String lineName, String stationsName) {
+        Line line = LineRepository.findByName(lineName);
+        line.deleteStation(stationsName);
+    }
 }

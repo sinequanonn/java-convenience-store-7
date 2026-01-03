@@ -23,7 +23,9 @@ public class Validator {
         }
     }
 
-    public void validateMenuSelection() {
-
+    public static void validateLineLength(int sectionSize) {
+        if (sectionSize <= 2) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_DELETE_CONDITION.getMessage());
+        }
     }
 }
