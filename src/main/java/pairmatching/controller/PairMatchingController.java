@@ -1,5 +1,7 @@
 package pairmatching.controller;
 
+import pairmatching.domain.*;
+import pairmatching.exception.ErrorMessage;
 import pairmatching.service.PairMatchingService;
 import pairmatching.view.InputView;
 import pairmatching.view.OutputView;
@@ -18,10 +20,32 @@ public class PairMatchingController {
     }
 
     public void run() {
-
+        MainMenu selection;
+        do {
+            selection = inputMainSelection();
+            if (selection.equals(MainMenu.FIRST)) {
+                // TODO - 페어매칭
+            }
+            if (selection.equals(MainMenu.SECOND)) {
+                // TODO - 페어조회
+            }
+            if (selection.equals(MainMenu.THIRD)) {
+                // TODO - 페어초기화
+            }
+        } while (!selection.equals(MainMenu.QUIT));
     }
 
-    private <T> T checkValidInput(Supplier<T> inputSupplier) {
+    private MainMenu inputMainSelection() {
+        return execute(() -> {
+            String input = inputView.inputMainSelection();
+            if (!MainMenu.contains(input)) {
+                throw new IllegalArgumentException(ErrorMessage.INVALID_MAIN_MENU.getMessage());
+            }
+            return MainMenu.of(input);
+        });
+    }
+
+    private <T> T execute(Supplier<T> inputSupplier) {
         while (true) {
             try {
                 return inputSupplier.get();
