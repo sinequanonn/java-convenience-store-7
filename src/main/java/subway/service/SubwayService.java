@@ -30,22 +30,12 @@ public class SubwayService {
         return LineRepository.isContain(lineName);
     }
 
-    public void checkDuplicatedStation(String input) {
-        if (StationRepository.isContain(input)) {
-            throw new IllegalArgumentException(ErrorMessage.DUPLICATED_STATION_NAME.getMessage());
-        }
+    public boolean checkDuplicatedStation(String input) {
+        return StationRepository.isContain(input);
     }
 
     public void deleteStation(String name) {
         StationRepository.deleteStation(name);
-    }
-
-    public void checkDeleteStationAvailable(String stationName) {
-        // 존재하지 않는 경우
-        if (!StationRepository.isContain(stationName)) {
-            throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_STATION.getMessage());
-        }
-        // 이미 노선에 등록된 경우 삭제X
     }
 
     public void checkDuplicatedLine(String lineName) {
@@ -89,5 +79,13 @@ public class SubwayService {
             names.add(line.getName());
         }
         return names;
+    }
+
+    public boolean checkRegisteredInLine(String stationName) {
+        List<Line> lines = LineRepository.findAll();
+        for (Line line : lines) {
+            return line.existStation(stationName);
+        }
+        return false;
     }
 }

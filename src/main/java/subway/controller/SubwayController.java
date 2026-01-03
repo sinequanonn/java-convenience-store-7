@@ -112,7 +112,6 @@ public class SubwayController {
             outputView.printSectionMenu();
             sectionSelection = inputSectionSelection();
             if (sectionSelection.equals(SectionMenu.FIRST.getOrder())) {
-                // TODO - 구간 등록
                 String lineName = inputLineNameForRegisterSection();
                 String stationName = inputStationNameForRegisterSection(lineName);
                 int order = inputOrderForRegisterSection(lineName);
@@ -177,7 +176,12 @@ public class SubwayController {
         return execute(() -> {
             String input = inputView.inputStationName();
             Validator.validateInputStationName(input);
-            subwayService.checkDeleteStationAvailable(input);
+            if (!subwayService.checkDuplicatedStation(input)) {
+                throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_STATION.getMessage());
+            }
+            if (subwayService.checkRegisteredInLine(input)) {
+                throw new IllegalArgumentException(ErrorMessage.REGISTERED_IN_LINE.getMessage());
+            }
 
             return input;
         });
@@ -187,7 +191,9 @@ public class SubwayController {
         return execute(() -> {
             String input = inputView.inputStationName();
             Validator.validateInputStationName(input);
-            subwayService.checkDuplicatedStation(input);
+            if (subwayService.checkDuplicatedStation(input)) {
+                throw new IllegalArgumentException(ErrorMessage.DUPLICATED_STATION_NAME.getMessage());
+            }
 
             return input;
         });
