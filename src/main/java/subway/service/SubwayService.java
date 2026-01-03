@@ -82,4 +82,12 @@ public class SubwayService {
         return names;
     }
 
+    public List<String> findAllLineNames() {
+        List<Line> lines = LineRepository.findAll();
+        List<String> names = new ArrayList<>();
+        for (Line line : lines) {
+            names.add(line.getName());
+        }
+        return names;
+    }
 }

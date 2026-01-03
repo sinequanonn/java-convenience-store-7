@@ -85,8 +85,11 @@ public class OutputView {
         System.out.println(SUBWAY_MAP_MESSAGE);
     }
 
-    public void printLineStatus(Line line) {
-
+    public void printLineStatus(List<String> names) {
+        for (String name : names) {
+            System.out.println(INFO_PREFIX + name);
+        }
+        printEmptyLine();
     }
 
     public void printLineName(String name) {

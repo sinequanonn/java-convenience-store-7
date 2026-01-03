@@ -99,6 +99,8 @@ public class SubwayController {
             }
             if (lineSelection.equals(LineMenu.THIRD.getOrder())) {
                 //TODO - 노선 조회
+                List<String> names = subwayService.findAllLineNames();
+                outputView.printLineStatus(names);
                 break;
             }
         } while (!lineSelection.equals(LineMenu.BACK.getOrder()));
