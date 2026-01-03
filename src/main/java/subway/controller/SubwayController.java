@@ -68,8 +68,9 @@ public class SubwayController {
                 break;
             }
             if (stationSelection.equals(StationMenu.SECOND.getOrder())) {
-                // TODO - 역 삭제
+                //역 삭제
                 subwayService.deleteStation(inputDeleteStationName());
+                outputView.printSuccessDeleteStationMessage();
                 break;
             }
             if (stationSelection.equals(StationMenu.THIRD.getOrder())) {
@@ -94,11 +95,12 @@ public class SubwayController {
                 break;
             }
             if (lineSelection.equals(LineMenu.SECOND.getOrder())) {
-                //TODO - 노선 삭제
+                String lineName = inputDeleteLineName();
+                subwayService.deleteLine(lineName);
+                outputView.printSuccessDeleteLineMessage();
                 break;
             }
             if (lineSelection.equals(LineMenu.THIRD.getOrder())) {
-                //TODO - 노선 조회
                 List<String> names = subwayService.findAllLineNames();
                 outputView.printLineStatus(names);
                 break;
@@ -125,6 +127,16 @@ public class SubwayController {
             }
 
         } while (!sectionSelection.equals(SectionMenu.BACK.getOrder()));
+    }
+
+    private String inputDeleteLineName() {
+        return execute(() -> {
+            String input = inputView.inputDeleteLineName();
+            if (!subwayService.existLine(input)) {
+                throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_LINE.getMessage());
+            }
+            return input;
+        });
     }
 
     private int inputOrderForRegisterSection(String lineName) {
@@ -174,7 +186,7 @@ public class SubwayController {
 
     private String inputDeleteStationName() {
         return execute(() -> {
-            String input = inputView.inputStationName();
+            String input = inputView.inputDeleteStation();
             Validator.validateInputStationName(input);
             if (!subwayService.checkDuplicatedStation(input)) {
                 throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_STATION.getMessage());

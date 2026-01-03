@@ -88,4 +88,8 @@ public class SubwayService {
         }
         return false;
     }
+
+    public void deleteLine(String lineName) {
+        LineRepository.deleteLineByName(lineName);
+    }
 }

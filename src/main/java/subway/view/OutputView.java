@@ -1,6 +1,5 @@
 package subway.view;
 
-import subway.domain.Line;
 import subway.domain.menu.LineMenu;
 import subway.domain.menu.MainMenu;
 import subway.domain.menu.SectionMenu;
@@ -22,6 +21,8 @@ public class OutputView {
     private static final String SUBWAY_MAP_MESSAGE = "## 지하철 노선도";
     private static final String STATION_STATUS_MESSAGE = "## 역 목록";
     private static final String HYPHEN = "---";
+    private static final String STATION_DELETE_MESSAGE = "지하철 역이 삭제되었습니다.";
+    private static final String LINE_DELETE_MESSAGE = "지하철 노선이 삭제되었습니다.";
 
     public void printError(String message) {
         System.out.println(message);
@@ -109,5 +110,18 @@ public class OutputView {
         for (String stationName : stationNames) {
             System.out.println(INFO_PREFIX + stationName);
         }
+    }
+
+    public void printSuccessDeleteStationMessage() {
+        printEmptyLine();
+        System.out.println(INFO_PREFIX + STATION_DELETE_MESSAGE);
+        printEmptyLine();
+    }
+
+    public void printSuccessDeleteLineMessage() {
+        printEmptyLine();
+        System.out.println(INFO_PREFIX + LINE_DELETE_MESSAGE);
+        printEmptyLine();
+
     }
 }

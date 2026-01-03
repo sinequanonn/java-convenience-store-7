@@ -13,7 +13,8 @@ public class InputView {
     private static final String INPUT_ORDER_MESSAGE = "## 순서를 입력하세요.";
     private static final String INPUT_LINE_FIRST_STATION_MESSAGE = "## 등록할 노선의 상행 종점역 이름을 입력하세요.";
     private static final String INPUT_LINE_LAST_STATION_MESSAGE = "## 등록할 노선의 하행 종점역 이름을 입력하세요.";
-
+    private static final String INPUT_DELETE_LINE_MESSAGE = "## 삭제할 노선 이름을 입력하세요.";
+    private static final String INPUT_DELETE_STATION_MESSAGE = "## 삭제할 역 이름을 입력하세요.";
 
     public String inputMenuSelection() {
         printEmptyLine();
@@ -65,6 +66,16 @@ public class InputView {
 
     public String inputOrderForRegisterSection() {
         System.out.println(INPUT_ORDER_MESSAGE);
+        return Console.readLine();
+    }
+
+    public String inputDeleteLineName() {
+        System.out.println(INPUT_DELETE_LINE_MESSAGE);
+        return Console.readLine();
+    }
+
+    public String inputDeleteStation() {
+        System.out.println(INPUT_DELETE_STATION_MESSAGE);
         return Console.readLine();
     }
 }
