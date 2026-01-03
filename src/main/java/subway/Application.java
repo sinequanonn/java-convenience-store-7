@@ -7,6 +7,7 @@ public class Application {
         AppConfig appConfig = new AppConfig();
         SubwayController subwayController = appConfig.subwayController();
 
+        appConfig.initiateData();
         subwayController.run();
     }
 }
