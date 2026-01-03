@@ -42,7 +42,6 @@ public class SubwayController {
                 executeSectionManager();
             }
             if (select.equals(MainMenu.FOURTH.getOrder())) {
-                //TODO - 지하철 노선도 출력
                 executeSubwayMapPrinter();
             }
         } while (!select.equals(MainMenu.QUIT.getOrder()));
@@ -71,9 +70,12 @@ public class SubwayController {
             if (stationSelection.equals(StationMenu.SECOND.getOrder())) {
                 // TODO - 역 삭제
                 subwayService.deleteStation(inputDeleteStationName());
+                break;
             }
             if (stationSelection.equals(StationMenu.THIRD.getOrder())) {
-                // TODO - 역 조회
+                List<String> stationNames = subwayService.findAllStationNames();
+                outputView.printStationStatus(stationNames);
+                break;
             }
         } while (!stationSelection.equals(StationMenu.BACK.getOrder()));
     }
@@ -93,9 +95,11 @@ public class SubwayController {
             }
             if (lineSelection.equals(LineMenu.SECOND.getOrder())) {
                 //TODO - 노선 삭제
+                break;
             }
             if (lineSelection.equals(LineMenu.THIRD.getOrder())) {
                 //TODO - 노선 조회
+                break;
             }
         } while (!lineSelection.equals(LineMenu.BACK.getOrder()));
     }
@@ -116,6 +120,7 @@ public class SubwayController {
             }
             if (sectionSelection.equals(SectionMenu.SECOND.getOrder())) {
                 // TODO - 구간 삭제
+                break;
             }
 
         } while (!sectionSelection.equals(SectionMenu.BACK.getOrder()));

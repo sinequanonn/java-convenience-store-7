@@ -28,4 +28,8 @@ public class StationRepository {
         return stations.stream()
                 .anyMatch(station -> station.isSame(name));
     }
+
+    public static List<Station> findAll() {
+        return stations;
+    }
 }

@@ -20,6 +20,7 @@ public class OutputView {
     private static final String LINE_CREATE_MESSAGE = "지하철 노선이 등록되었습니다.";
     private static final String SECTION_REGISTER_MESSAGE = "구간이 등록되었습니다.";
     private static final String SUBWAY_MAP_MESSAGE = "## 지하철 노선도";
+    private static final String STATION_STATUS_MESSAGE = "## 역 목록";
     private static final String HYPHEN = "---";
 
     public void printError(String message) {
@@ -98,5 +99,12 @@ public class OutputView {
             System.out.println(INFO_PREFIX + name);
         }
         printEmptyLine();
+    }
+
+    public void printStationStatus(List<String> stationNames) {
+        System.out.println(STATION_STATUS_MESSAGE);
+        for (String stationName : stationNames) {
+            System.out.println(INFO_PREFIX + stationName);
+        }
     }
 }

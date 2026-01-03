@@ -6,6 +6,7 @@ import subway.domain.Station;
 import subway.domain.StationRepository;
 import subway.exception.ErrorMessage;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class SubwayService {
@@ -71,4 +72,14 @@ public class SubwayService {
     public List<Line> findAllLines() {
         return LineRepository.findAll();
     }
+
+    public List<String> findAllStationNames() {
+        List<Station> stations = StationRepository.findAll();
+        List<String> names = new ArrayList<>();
+        for (Station station : stations) {
+            names.add(station.getName());
+        }
+        return names;
+    }
+
 }
