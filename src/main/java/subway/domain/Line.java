@@ -1,7 +1,11 @@
 package subway.domain;
 
+import java.util.LinkedList;
+import java.util.List;
+
 public class Line {
     private String name;
+    private List<String> stations = new LinkedList<>();
 
     public Line(String name) {
         this.name = name;
@@ -11,5 +15,24 @@ public class Line {
         return name;
     }
 
-    // 추가 기능 구현
+    public boolean isSame(String name) {
+        return name.equals(this.name);
+    }
+
+    public void createSection(List<String> stations) {
+        this.stations = stations;
+    }
+
+    public void createSection(String firstStation, String lastStation) {
+        stations.add(firstStation);
+        stations.add(lastStation);
+    }
+
+    public void addSection(String stationName) {
+        stations.add(stationName);
+    }
+
+    public void addSection(String stationName, int order) {
+        stations.add(order+1, stationName);
+    }
 }

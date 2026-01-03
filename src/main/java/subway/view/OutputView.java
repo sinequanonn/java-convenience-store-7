@@ -8,8 +8,10 @@ public class OutputView {
     private static final String INFO_PREFIX = "[INFO] ";
     private static final String MAIN_MENU_MESSAGE = "## 메인 화면";
     private static final String STATION_MENU_MESSAGE = "## 역 관리 화면";
+    private static final String LINE_MENU_MESSAGE = "## 노선 관리 화면";
     private static final String MENU_FORMAT = "%s. %s\n";
     private static final String STATION_CREATE_MESSAGE = "지하철 역이 등록되었습니다.";
+    private static final String LINE_CREATE_MESSAGE = "지하철 노선이 등록되었습니다.";
 
     public void printError(String message) {
         System.out.println(message);
@@ -33,6 +35,15 @@ public class OutputView {
         System.out.printf(MENU_FORMAT, StationMenu.BACK.getOrder(), StationMenu.BACK.getMessage());
     }
 
+    public void printLineMenu() {
+        printEmptyLine();
+        System.out.println(LINE_MENU_MESSAGE);
+        System.out.printf(MENU_FORMAT, LineMenu.FIRST.getOrder(), LineMenu.FIRST.getMessage());
+        System.out.printf(MENU_FORMAT, LineMenu.SECOND.getOrder(), LineMenu.SECOND.getMessage());
+        System.out.printf(MENU_FORMAT, LineMenu.THIRD.getOrder(), LineMenu.THIRD.getMessage());
+        System.out.printf(MENU_FORMAT, LineMenu.BACK.getOrder(), LineMenu.BACK.getMessage());
+    }
+
     public void printSuccessCreateStationMessage() {
         printEmptyLine();
         System.out.println(INFO_PREFIX + STATION_CREATE_MESSAGE);
@@ -40,6 +51,10 @@ public class OutputView {
 
     private void printEmptyLine() {
         System.out.println();
+    }
 
+    public void printSuccessCreateLineMessage() {
+        printEmptyLine();
+        System.out.println(INFO_PREFIX + LINE_CREATE_MESSAGE);
     }
 }

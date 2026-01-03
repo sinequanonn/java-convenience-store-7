@@ -1,8 +1,12 @@
 package subway.service;
 
+import subway.domain.Line;
+import subway.domain.LineRepository;
 import subway.domain.Station;
 import subway.domain.StationRepository;
 import subway.exception.ErrorMessage;
+
+import java.util.LinkedList;
 
 public class SubwayService {
 
@@ -11,8 +15,40 @@ public class SubwayService {
         StationRepository.addStation(station);
     }
 
+    public void createLine(String lineName, String firstStation, String lastStation) {
+        Line line = new Line(lineName);
+        line.createSection(firstStation, lastStation);
+        LineRepository.addLine(line);
+    }
+
+    public boolean existStation(String stationName) {
+        return StationRepository.isContain(stationName);
+    }
+
+    public boolean existLine(String lineName) {
+        return LineRepository.isContain(lineName);
+    }
+
     public void checkDuplicatedStation(String input) {
         if (StationRepository.isContain(input)) {
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATED_STATION_NAME.getMessage());
+        }
+    }
+
+    public void deleteStation(String name) {
+        StationRepository.deleteStation(name);
+    }
+
+    public void checkDeleteStationAvailable(String stationName) {
+        // 존재하지 않는 경우
+        if (!StationRepository.isContain(stationName)) {
+            throw new IllegalArgumentException(ErrorMessage.NOT_FOUND_STATION.getMessage());
+        }
+        // 이미 노선에 등록된 경우 삭제X
+    }
+
+    public void checkDuplicatedLine(String lineName) {
+        if (LineRepository.isContain(lineName)) {
             throw new IllegalArgumentException(ErrorMessage.DUPLICATED_STATION_NAME.getMessage());
         }
     }
