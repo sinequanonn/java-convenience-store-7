@@ -5,9 +5,11 @@ import subway.domain.menu.MainMenu;
 import subway.domain.menu.StationMenu;
 
 public class OutputView {
+    private static final String INFO_PREFIX = "[INFO] ";
     private static final String MAIN_MENU_MESSAGE = "## 메인 화면";
     private static final String STATION_MENU_MESSAGE = "## 역 관리 화면";
     private static final String MENU_FORMAT = "%s. %s\n";
+    private static final String STATION_CREATE_MESSAGE = "지하철 역이 등록되었습니다.";
 
     public void printError(String message) {
         System.out.println(message);
@@ -23,6 +25,7 @@ public class OutputView {
     }
 
     public void printStationMenu() {
+        printEmptyLine();
         System.out.println(STATION_MENU_MESSAGE);
         System.out.printf(MENU_FORMAT, StationMenu.FIRST.getOrder(), StationMenu.FIRST.getMessage());
         System.out.printf(MENU_FORMAT, StationMenu.SECOND.getOrder(), StationMenu.SECOND.getMessage());
@@ -30,7 +33,13 @@ public class OutputView {
         System.out.printf(MENU_FORMAT, StationMenu.BACK.getOrder(), StationMenu.BACK.getMessage());
     }
 
+    public void printSuccessCreateStationMessage() {
+        printEmptyLine();
+        System.out.println(INFO_PREFIX + STATION_CREATE_MESSAGE);
+    }
+
     private void printEmptyLine() {
         System.out.println();
+
     }
 }

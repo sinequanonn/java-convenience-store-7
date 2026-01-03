@@ -11,5 +11,9 @@ public class Station {
         return name;
     }
 
+    public boolean isSame(String name) {
+        return name.equals(this.name);
+    }
+
     // 추가 기능 구현
 }

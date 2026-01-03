@@ -4,6 +4,7 @@ import subway.domain.menu.MainMenu;
 import subway.domain.menu.StationMenu;
 import subway.exception.ErrorMessage;
 import subway.service.SubwayService;
+import subway.utils.Validator;
 import subway.view.InputView;
 import subway.view.OutputView;
 
@@ -46,7 +47,10 @@ public class SubwayController {
             outputView.printStationMenu();
             stationSelection = inputStationSelection();
             if (stationSelection.equals(StationMenu.FIRST.getOrder())) {
-                // TODO
+                // 역 등록
+                subwayService.createStation(inputStationName());
+                outputView.printSuccessCreateStationMessage();
+                break;
             }
             if (stationSelection.equals(StationMenu.SECOND.getOrder())) {
                 // TODO
@@ -55,6 +59,16 @@ public class SubwayController {
                 // TODO
             }
         } while (!stationSelection.equals(StationMenu.BACK.getOrder()));
+    }
+
+    private String inputStationName() {
+        return execute(() -> {
+            String input = inputView.inputStationName();
+            Validator.validateInputStationName(input);
+            subwayService.checkDuplicatedStation(input);
+
+            return input;
+        });
     }
 
     private String inputStationSelection() {
