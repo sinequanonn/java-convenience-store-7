@@ -74,5 +74,8 @@ public class AppConfig {
         line3.addSection("양재역");
         line3.addSection("양재시민의숲역");
 
+        LineRepository.addLine(line1);
+        LineRepository.addLine(line2);
+        LineRepository.addLine(line3);
     }
 }
