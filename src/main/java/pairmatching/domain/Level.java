@@ -36,6 +36,9 @@ public enum Level {
             return LEVEL4;
         }
         return LEVEL5;
+    }
 
+    public String getName() {
+        return name;
     }
 }

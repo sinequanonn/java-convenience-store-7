@@ -6,7 +6,9 @@ public enum ErrorMessage {
     INVALID_INPUT("유효하지 않은 입력입니다."),
     NOT_FOUND_COURSE("존재하지 않는 과정명입니다."),
     NOT_FOUND_LEVEL("존재하지 않는 레벨명입니다."),
-    NOT_FOUND_MISSION("존재하지 않는 미션명입니다."),;
+    NOT_FOUND_MISSION("존재하지 않는 미션명입니다."),
+    NOT_FOUND_CREW("존재하지 않는 크루입니다."),
+    MATCH_ERROR("3회 시도 또는 매칭할 수 없어 에러가 발생했습니다.");
 
     private static final String ERROR_PREFIX = "[ERROR] ";
     private String message;

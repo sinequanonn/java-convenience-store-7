@@ -3,8 +3,6 @@ package pairmatching.controller;
 import pairmatching.domain.*;
 import pairmatching.exception.ErrorMessage;
 import pairmatching.service.PairMatchingService;
-import pairmatching.utils.InputConverter;
-import pairmatching.utils.Validator;
 import pairmatching.view.InputView;
 import pairmatching.view.OutputView;
 
@@ -29,7 +27,7 @@ public class PairMatchingController {
             if (selection.equals(MainMenu.FIRST)) {
                 // TODO - 페어매칭
                 outputView.printPairMatchingInfo();
-                processPairMatching();
+                executePairMatchingProcess();
             }
             if (selection.equals(MainMenu.SECOND)) {
                 // TODO - 페어조회
@@ -41,7 +39,7 @@ public class PairMatchingController {
         } while (!selection.equals(MainMenu.QUIT));
     }
 
-    private void processPairMatching() {
+    private void executePairMatchingProcess() {
         Pair pair = inputPairMatchingInfo();
         if (pairMatchingService.checkExistPair(pair)) {
             //매칭 정보가 있습니다. 다시 매칭 하시겠습니까? 로 가야 함
@@ -52,7 +50,28 @@ public class PairMatchingController {
             // 기존 삭제해야 됨? 덮어쓰기?
         }
         // 넘기면 페어 매칭를 진행해야 함
+        // TODO - 일단 페어 매칭 시스템을 만들어야 함
+        pairMatchCrews(pair);
+        List<PairCrew> pairCrews = pairMatchingService.findMatchingCrewByPair(pair);
+        outputView.printPairResultMessage();
+        outputView.printPairMatchingResult(pairCrews);
+    }
 
+    private void pairMatchCrews(Pair pair) {
+        int count = 0;
+        while (true) {
+            try {
+                List<String> shuffledNames = pairMatchingService.shuffleNames(pair);
+                pairMatchingService.pairMatch(pair, shuffledNames);
+                break;
+            } catch (IllegalArgumentException exception) {
+                count += 1;
+            }
+            if (count == 3) {
+                outputView.printError(ErrorMessage.MATCH_ERROR.getMessage());
+                break;
+            }
+        }
     }
 
     private Answer inputReMatchPair() {
@@ -69,16 +88,8 @@ public class PairMatchingController {
         // 이름 검증까지만 하자
         return execute(() -> {
             String input = inputView.inputPairMatchingInfo();
-            List<String> list = InputConverter.convertStrToCourseLevelMission(input);
-            Validator.validateInputSize(list);
 
-            Validator.validateCourseName(list.get(0));
-            Course course = Course.of(list.get(0));
-            Validator.validateLevelName(list.get(1));
-            Level level = Level.of(list.get(1));
-            Validator.validateMissionInput(list.get(2), level);
-            String mission = list.get(2);
-            return new Pair(course, level, mission);
+            return pairMatchingService.createPair(input);
         });
     }
 

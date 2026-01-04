@@ -4,27 +4,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Crews {
-    private final Course course;
     private final List<Crew> crews;
 
-    private Crews(Course course, List<Crew> crews) {
-        this.course = course;
+    private Crews(List<Crew> crews) {
         this.crews = crews;
     }
 
-    public static Crews of(Course course, List<String> crewNames) {
+    public static Crews of(List<String> crewNames) {
         List<Crew> newCrew = new ArrayList<>();
         for (String name : crewNames) {
             newCrew.add(new Crew(name));
         }
-        return new Crews(course, newCrew);
+        return new Crews(newCrew);
     }
 
-    public Course getCourse() {
-        return course;
-    }
-
-    public List<Crew> getCrews() {
-        return crews;
+    public List<String> getCrewNames() {
+        return crews.stream()
+                .map(Crew::getName)
+                .toList();
     }
 }

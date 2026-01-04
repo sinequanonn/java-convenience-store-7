@@ -1,17 +1,17 @@
 package pairmatching.domain;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import pairmatching.exception.ErrorMessage;
+
+import java.util.*;
 
 public class CrewRepository {
-    private static List<Crews> crewsList = new ArrayList<>();
+    private static Map<Course, Crews> crews = new HashMap<>();
 
     public static void addCrews(Course course, List<String> names) {
-        crewsList.add(Crews.of(course, names));
+        crews.put(course, Crews.of(names));
     }
 
-    public static List<Crews> getCrewsList() {
-        return Collections.unmodifiableList(crewsList);
+    public static Crews findByCourse(Course course) {
+        return crews.get(course);
     }
 }

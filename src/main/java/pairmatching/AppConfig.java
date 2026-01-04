@@ -1,10 +1,7 @@
 package pairmatching;
 
 import pairmatching.controller.PairMatchingController;
-import pairmatching.domain.Course;
-import pairmatching.domain.CrewRepository;
-import pairmatching.domain.Level;
-import pairmatching.domain.MissionRepository;
+import pairmatching.domain.*;
 import pairmatching.io.FileReaderService;
 import pairmatching.service.PairMatchingService;
 import pairmatching.utils.InputConverter;
@@ -35,7 +32,7 @@ public class AppConfig {
 
     public PairMatchingService pairMatchingService() {
         if (pairMatchingService == null) {
-            pairMatchingService = new PairMatchingService();
+            pairMatchingService = new PairMatchingService(new NameShuffler());
         }
         return pairMatchingService;
     }

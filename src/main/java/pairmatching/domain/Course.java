@@ -28,4 +28,9 @@ public enum Course {
     public String getName() {
         return name;
     }
+
+    public boolean isSame(Course course) {
+        return this.name.equals(course.getName());
+    }
+
 }
