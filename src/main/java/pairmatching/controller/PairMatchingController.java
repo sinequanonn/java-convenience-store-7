@@ -32,6 +32,7 @@ public class PairMatchingController {
             if (selection.equals(MainMenu.SECOND)) {
                 // TODO - 페어조회
                 outputView.printPairMatchingInfo();
+                executePrintPairMatchingStatus();
             }
             if (selection.equals(MainMenu.THIRD)) {
                 // TODO - 페어초기화
@@ -47,29 +48,37 @@ public class PairMatchingController {
             if (answer.equals(Answer.NO)) {
                 return;
             }
-            // 기존 삭제해야 됨? 덮어쓰기?
+            // TODO - 예라고 하면 기존에 페어 매칭 삭제 해야함.
         }
-        // 넘기면 페어 매칭를 진행해야 함
-        // TODO - 일단 페어 매칭 시스템을 만들어야 함
-        pairMatchCrews(pair);
+        if (pairMatchCrews(pair)) {
+            printPairMatchingResult(pair);
+        }
+    }
+
+    private void executePrintPairMatchingStatus() {
+        Pair pair = inputPairMatchingInfoStatus();
+        printPairMatchingResult(pair);
+    }
+
+    private void printPairMatchingResult(Pair pair) {
         List<PairCrew> pairCrews = pairMatchingService.findMatchingCrewByPair(pair);
         outputView.printPairResultMessage();
         outputView.printPairMatchingResult(pairCrews);
     }
 
-    private void pairMatchCrews(Pair pair) {
+    private boolean pairMatchCrews(Pair pair) {
         int count = 0;
         while (true) {
             try {
                 List<String> shuffledNames = pairMatchingService.shuffleNames(pair);
                 pairMatchingService.pairMatch(pair, shuffledNames);
-                break;
+                return true;
             } catch (IllegalArgumentException exception) {
                 count += 1;
             }
             if (count == 3) {
                 outputView.printError(ErrorMessage.MATCH_ERROR.getMessage());
-                break;
+                return false;
             }
         }
     }
@@ -90,6 +99,17 @@ public class PairMatchingController {
             String input = inputView.inputPairMatchingInfo();
 
             return pairMatchingService.createPair(input);
+        });
+    }
+
+    private Pair inputPairMatchingInfoStatus() {
+        return execute(() -> {
+            String input = inputView.inputPairMatchingInfo();
+            Pair pair = pairMatchingService.createPair(input);
+            if (!pairMatchingService.checkExistPair(pair)) {
+                throw new IllegalArgumentException(ErrorMessage.NOT_FOUNT_MATCH.getMessage());
+            }
+            return pair;
         });
     }
 

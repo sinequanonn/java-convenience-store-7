@@ -22,11 +22,9 @@ public class PairMatchingService {
         List<String> list = InputConverter.convertStrToCourseLevelMission(input);
         Validator.validateInputSize(list);
         Validator.validateCourseName(list.get(0));
-//        String course = list.get(0);
         Course course = Course.of(list.get(0));
         Validator.validateLevelName(list.get(1));
         Level level = Level.of(list.get(1));
-//        String level = list.get(1);
         Validator.validateMissionInput(list.get(2), level);
         String mission = list.get(2);
 

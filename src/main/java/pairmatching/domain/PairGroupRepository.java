@@ -27,7 +27,12 @@ public class PairGroupRepository {
         pairGroup.put(pair, pairCrew);
     }
 
-    public static List<PairCrew> findByPair(Pair pair) {
-        return pairGroup.get(pair);
+    public static List<PairCrew> findByPair(Pair searchPair) {
+        return pairGroup.keySet().stream()
+                .filter(pair -> pair.equals(searchPair))
+                .map(pair -> pairGroup.get(pair))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("g"));
     }
+
 }
