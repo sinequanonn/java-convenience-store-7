@@ -15,7 +15,14 @@ public class MissionRepository {
         missions.put(level, list);
     }
 
+    public static boolean containsLevel(Level level) {
+        return missions.containsKey(level);
+    }
+
     public static boolean containsMission(Level level, String mission) {
+        if (!containsLevel(level)) {
+            return false;
+        }
         List<String> missions = MissionRepository.missions.get(level);
         return missions.contains(mission);
     }
