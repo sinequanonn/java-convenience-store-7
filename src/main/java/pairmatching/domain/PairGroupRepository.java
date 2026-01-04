@@ -35,4 +35,7 @@ public class PairGroupRepository {
                 .orElseThrow(() -> new IllegalArgumentException("g"));
     }
 
+    public static void reset() {
+        pairGroup.clear();
+    }
 }

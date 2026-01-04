@@ -73,4 +73,8 @@ public class PairMatchingService {
     public List<PairCrew> findMatchingCrewByPair(Pair pair) {
         return PairGroupRepository.findByPair(pair);
     }
+
+    public void resetPairMatching() {
+        PairGroupRepository.reset();
+    }
 }

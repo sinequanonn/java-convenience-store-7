@@ -35,9 +35,14 @@ public class PairMatchingController {
                 executePrintPairMatchingStatus();
             }
             if (selection.equals(MainMenu.THIRD)) {
-                // TODO - 페어초기화
+                executeResetPairMatching();
             }
         } while (!selection.equals(MainMenu.QUIT));
+    }
+
+    private void executeResetPairMatching() {
+        pairMatchingService.resetPairMatching();
+        outputView.printResetMessage();
     }
 
     private void executePairMatchingProcess() {
@@ -48,7 +53,7 @@ public class PairMatchingController {
             if (answer.equals(Answer.NO)) {
                 return;
             }
-            // TODO - 예라고 하면 기존에 페어 매칭 삭제 해야함.
+            // TODO - 예라고 하면 기존에 페어 매칭 삭제 해야함.?
         }
         if (pairMatchCrews(pair)) {
             printPairMatchingResult(pair);

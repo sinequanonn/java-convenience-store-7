@@ -15,6 +15,7 @@ public class OutputView {
             "  - 레벨4: 성능개선 | 배포\n" +
             "  - 레벨5: ";
     private static final String PAIR_RESULT_MESSAGE = "페어 매칭 결과입니다.";
+    private static final String RESET_MESSAGE = "초기화 되었습니다.";
 
     public void printError(String message) {
         System.out.println(message);
@@ -30,6 +31,7 @@ public class OutputView {
         for (PairCrew pairCrew : pairCrews) {
             System.out.println(String.join(" : ", pairCrew.getCrewNames()));
         }
+        printEmptyLine();
     }
 
     public void printPairResultMessage() {
@@ -39,5 +41,11 @@ public class OutputView {
 
     public void printEmptyLine() {
         System.out.println();
+    }
+
+    public void printResetMessage() {
+        printEmptyLine();
+        System.out.println(RESET_MESSAGE);
+        printEmptyLine();
     }
 }
