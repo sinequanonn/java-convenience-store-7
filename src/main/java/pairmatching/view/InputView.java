@@ -26,7 +26,12 @@ public class InputView {
     }
 
     public String inputReMatchPair() {
+        printEmptyLine();
         System.out.println(INPUT_RE_MATCH_PAIR_MESSAGE);
         return Console.readLine();
+    }
+
+    private void printEmptyLine() {
+        System.out.println();
     }
 }

@@ -51,6 +51,7 @@ public class PairMatchingController {
             //매칭 정보가 있습니다. 다시 매칭 하시겠습니까? 로 가야 함
             Answer answer = inputReMatchPair();
             if (answer.equals(Answer.NO)) {
+                executePairMatchingProcess();
                 return;
             }
             // TODO - 예라고 하면 기존에 페어 매칭 삭제 해야함.?
