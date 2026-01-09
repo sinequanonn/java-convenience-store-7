@@ -1,10 +1,9 @@
-package store;
+package vendingmachine;
 
-import store.controller.VMController;
-import store.domain.RandomNumberGenerator;
-import store.service.VMService;
-import store.view.InputView;
-import store.view.OutputView;
+import vendingmachine.controller.VMController;
+import vendingmachine.service.VMService;
+import vendingmachine.view.InputView;
+import vendingmachine.view.OutputView;
 
 public class VMConfig {
     private InputView inputView;
@@ -35,8 +34,9 @@ public class VMConfig {
 
     public VMService vmService() {
         if (vmService == null) {
-            vmService = new VMService(new RandomNumberGenerator());
+            vmService = new VMService();
         }
         return vmService;
     }
+
 }

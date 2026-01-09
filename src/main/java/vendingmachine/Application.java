@@ -1,6 +1,6 @@
-package store;
+package vendingmachine;
 
-import store.controller.VMController;
+import vendingmachine.controller.VMController;
 
 public class Application {
     public static void main(String[] args) {
